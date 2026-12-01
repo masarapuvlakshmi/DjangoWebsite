@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Tables and Grids</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    <h1 class="text-center text-primary">
+        Student Information
+    </h1>
+
+    <h3 class="mt-4">Student Table</h3>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Branch</th>
+                    <th>Year</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.id }}</td>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.branch }}</td>
+                    <td>{{ student.year }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    <h3 class="mt-4">Student Grid Layout</h3>
+
+    <div class="row">
+
+        {% for student in students %}
+
+        <div class="col-md-3 mb-3">
+
+            <div class="card shadow">
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        {{ student.name }}
+                    </h5>
+
+                    <p class="card-text">
+                        Student ID: {{ student.id }}<br>
+                        Branch: {{ student.branch }}<br>
+                        Year: {{ student.year }}
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

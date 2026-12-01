@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Django Sessions</title>
+</head>
+<body>
+
+    <h1>Django Session Management and Cookies</h1>
+
+    {% if username %}
+
+        <h2>Welcome, {{ username }}!</h2>
+        <p>Your username is stored in the session.</p>
+        <p>A cookie is also stored in your browser.</p>
+
+        <a href="/logout/">Logout</a>
+
+    {% else %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label>Enter Username:</label>
+            <input type="text" name="username" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+    {% endif %}
+
+</body>
+</html>

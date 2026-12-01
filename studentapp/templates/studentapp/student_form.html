@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+</head>
+
+<body>
+
+    <h1>Student Registration Form</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    {% if submitted %}
+
+        <h2>Student Details Submitted Successfully!</h2>
+
+        <p>Name: {{ student_data.name }}</p>
+
+        <p>Roll Number: {{ student_data.roll_number }}</p>
+
+        <p>Email: {{ student_data.email }}</p>
+
+        <p>Age: {{ student_data.age }}</p>
+
+        <p>Course: {{ student_data.course }}</p>
+
+    {% endif %}
+
+</body>
+</html>
